@@ -3,7 +3,7 @@
 把 ds4（DeepSeek V4.1-Flash 专用推理引擎）移植到 NVIDIA **Volta（sm_70，Tesla V100 / SXM2）**。
 
 - 上游：[antirez/ds4](https://github.com/antirez/ds4)（DwarfStar）
-- 本仓库：`ludan0312/ds4` 的 fork，项目名 **ds4 for Volta**
+- 本仓库：[ludan0312/ds4-for-Volta](https://github.com/ludan0312/ds4-for-Volta)，项目名 **ds4 for Volta**
 - 目标机型：浪潮 NF5468M5（737-MAX 10），8×SXM2 V100
 
 本项目只做**硬件适配**，不改变模型语义、不引入新算子、不改作者代码风格。所有改动都留在 `volta` 分支，`main` 保持与上游同步，便于 rebase。
