@@ -48,6 +48,16 @@ else
 NVCC_ARCH_FLAGS := -arch=$(CUDA_ARCH)
 endif
 
+# Volta (sm_70) and Xavier (sm_72) compile out the Ampere-only cp.async/mma
+# staging paths, which leaves a handful of anonymous-namespace helpers in the
+# vendored MMQ d2r unit unreferenced (#177-D); nvcc likewise notes that
+# pre-sm_75 offline compilation is deprecated. Both are architecture notices
+# rather than code defects, so keep the Volta build warning-clean without
+# touching vendor code.
+ifneq ($(filter sm_70 sm_72,$(strip $(CUDA_ARCH))),)
+NVCC_ARCH_FLAGS += --diag-suppress=177 -Wno-deprecated-gpu-targets
+endif
+
 endif
 NVCCFLAGS ?= -O3 -g -lineinfo --use_fast_math $(NVCC_ARCH_FLAGS) -Xcompiler $(NATIVE_CPU_FLAG) -Xcompiler -pthread
 # Vendored llama.cpp mmq prefill tier (cuda/mmq/, see cuda/mmq/VENDOR.md).
